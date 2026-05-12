@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Eleva Business — Diagnóstico Estratégico</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080808;color:#f5f4f0;font-family:'Syne',sans-serif;min-height:100vh}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:#0f0f0f}
+::-webkit-scrollbar-thumb{background:#2d6a4f;border-radius:2px}
+
+/* HEADER */
+.header{position:sticky;top:0;z-index:100;background:rgba(8,8,8,.96);backdrop-filter:blur(20px);border-bottom:1px solid #1e1e1e;padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:34px;height:34px;background:linear-gradient(135deg,#40916c,#52b788);border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:17px;color:#fff;flex-shrink:0}
+.logo-text{font-size:13px;font-weight:800;letter-spacing:.15em;color:#f5f4f0;text-transform:uppercase}
+.logo-sub{font-size:9px;letter-spacing:.2em;color:#6b6b6b;text-transform:uppercase}
+.header-badge{font-family:'JetBrains Mono',monospace;font-size:10px;color:#74c69d;letter-spacing:.08em;border:1px solid #2d6a4f;padding:4px 12px;border-radius:20px;background:rgba(82,183,136,.08)}
+
+/* NAV */
+.nav{background:#0f0f0f;border-bottom:1px solid #1e1e1e;padding:0 32px;display:flex;gap:0;overflow-x:auto}
+.nav::-webkit-scrollbar{height:0}
+.nav-tab{display:flex;align-items:center;gap:7px;padding:16px 18px;font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6b6b6b;cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap}
+.nav-tab:hover{color:#c8c7c3}
+.nav-tab.active{color:#74c69d;border-bottom-color:#52b788}
+.tab-num{width:17px;height:17px;border-radius:50%;background:#161616;border:1px solid #242424;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:8px;color:#6b6b6b;flex-shrink:0}
+.nav-tab.active .tab-num{background:#2d6a4f;border-color:#40916c;color:#fff}
+
+/* CONTENT */
+.content{padding:40px 32px;max-width:1160px;margin:0 auto}
+.tab-pane{display:none}
+.tab-pane.active{display:block}
+
+/* TYPOGRAPHY */
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.25em;color:#74c69d;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:'';display:block;width:20px;height:1px;background:#74c69d}
+.page-title{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:300;color:#f5f4f0;line-height:1.05;margin-bottom:8px}
+.page-desc{font-size:13px;color:#8f8f8f;line-height:1.65;margin-bottom:32px;max-width:580px}
+
+/* CARDS */
+.card{background:#0f0f0f;border:1px solid #1e1e1e;border-radius:12px;padding:28px;margin-bottom:18px}
+.card-sm{padding:20px}
+.card-title{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#74c69d;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.card-title::after{content:'';flex:1;height:1px;background:linear-gradient(to right,#1e1e1e,transparent)}
+
+/* GRID */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.g2-3{display:grid;grid-template-columns:2fr 3fr;gap:24px;align-items:start}
+
+/* FORM */
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
+.field-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8f8f8f}
+.field-input{background:#141414;border:1px solid #1e1e1e;border-radius:8px;padding:12px 15px;font-family:'Syne',sans-serif;font-size:13px;color:#f5f4f0;outline:none;transition:border-color .2s;width:100%}
+.field-input:focus{border-color:#40916c;background:#161616}
+.field-input::placeholder{color:#3a3a3a}
+textarea.field-input{resize:vertical;min-height:100px;line-height:1.6}
+
+/* RATING */
+.rating-row{margin-bottom:26px}
+.rating-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.rating-name{font-size:13px;color:#c8c7c3;font-weight:500}
+.rating-val-badge{font-family:'JetBrains Mono',monospace;font-size:10px;padding:2px 9px;border-radius:4px;border:1px solid;min-width:80px;text-align:center}
+.rating-desc-txt{font-size:11px;color:#6b6b6b;margin-bottom:9px}
+.dots-row{display:flex;gap:5px;cursor:pointer}
+.dot{flex:1;height:7px;border-radius:4px;background:#161616;transition:background .15s,transform .1s}
+.dot:hover{transform:scaleY(1.3)}
+
+/* SCORE */
+.score-bar-wrap{height:5px;border-radius:3px;background:#161616;overflow:hidden;margin-top:4px}
+.score-bar-fill{height:100%;border-radius:3px;transition:width .5s ease}
+
+.mini-score-card{background:#141414;border:1px solid #1e1e1e;border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.mini-score-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8f8f8f}
+.mini-score-num{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:300;line-height:1}
+.mini-score-level{font-family:'JetBrains Mono',monospace;font-size:9px;color:#6b6b6b}
+
+.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:20px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.04em}
+.badge-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.badge-c{background:rgba(192,57,43,.15);color:#e74c3c;border:1px solid rgba(192,57,43,.3)}
+.badge-g{background:rgba(212,160,23,.15);color:#f0c040;border:1px solid rgba(212,160,23,.35)}
+.badge-s{background:rgba(82,183,136,.1);color:#74c69d;border:1px solid #2d6a4f}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:8px;font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border:none;transition:all .2s}
+.btn-p{background:linear-gradient(135deg,#2d6a4f,#40916c);color:#fff;box-shadow:0 4px 20px rgba(64,145,108,.25)}
+.btn-p:hover{transform:translateY(-1px);box-shadow:0 6px 26px rgba(64,145,108,.38)}
+.btn-p:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-o{background:transparent;color:#c8c7c3;border:1px solid #242424}
+.btn-o:hover{border-color:#40916c;color:#74c69d}
+.btn-ghost{background:#141414;color:#c8c7c3;border:1px solid #1e1e1e}
+.btn-ghost:hover{border-color:#2d6a4f;color:#74c69d}
+
+/* SWOT */
+.swot-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.swot-card{border-radius:10px;padding:22px;border:1px solid}
+.swot-label{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px}
+.sf{background:rgba(45,106,79,.07);border-color:rgba(45,106,79,.35)}.sf .swot-label{color:#74c69d}
+.sw{background:rgba(192,57,43,.05);border-color:rgba(192,57,43,.28)}.sw .swot-label{color:#e74c3c}
+.so{background:rgba(52,152,219,.05);border-color:rgba(52,152,219,.28)}.so .swot-label{color:#5dade2}
+.sa{background:rgba(212,160,23,.05);border-color:rgba(212,160,23,.28)}.sa .swot-label{color:#f0c040}
+.swot-input{width:100%;background:transparent;border:none;outline:none;font-family:'Syne',sans-serif;font-size:13px;color:#c8c7c3;resize:none;min-height:120px;line-height:1.7}
+.swot-input::placeholder{color:#3a3a3a}
+
+/* AI PANEL */
+.ai-panel{background:linear-gradient(135deg,rgba(45,106,79,.07),rgba(8,8,8,0));border:1px solid #2d6a4f;border-radius:12px;padding:26px;margin-top:22px}
+.ai-header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.ai-icon{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#2d6a4f,#40916c);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.ai-title{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#74c69d}
+.ai-text{font-size:13px;line-height:1.85;color:#c8c7c3;white-space:pre-wrap}
+
+/* ACTION ITEMS */
+.action-item{display:flex;gap:14px;align-items:flex-start;background:#141414;border:1px solid #1e1e1e;border-radius:8px;padding:15px 18px;margin-bottom:9px}
+.action-num{font-family:'JetBrains Mono',monospace;font-size:10px;color:#74c69d;background:rgba(82,183,136,.08);border:1px solid #2d6a4f;border-radius:4px;padding:2px 8px;white-space:nowrap;margin-top:2px;flex-shrink:0}
+.action-text{font-size:13px;color:#c8c7c3;line-height:1.65}
+
+/* COVER */
+.cover-hero{padding:48px 0 32px}
+.cover-eyebrow{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.3em;color:#74c69d;text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.cover-eyebrow::before{content:'//';color:#40916c}
+.cover-h{font-family:'Cormorant Garamond',serif;font-size:58px;font-weight:300;line-height:1;color:#f5f4f0;margin-bottom:20px}
+.cover-h em{font-style:italic;color:#74c69d}
+.cover-sub{font-size:14px;color:#8f8f8f;line-height:1.75;margin-bottom:32px;max-width:500px}
+.cover-info{background:#0f0f0f;border:1px solid #1e1e1e;border-radius:10px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cover-info-k{font-size:10px;color:#6b6b6b;text-transform:uppercase;letter-spacing:.1em}
+.cover-info-v{font-size:14px;color:#f5f4f0;font-weight:600;font-family:'JetBrains Mono',monospace}
+.cover-stats{display:flex;gap:36px;border-top:1px solid #1e1e1e;padding-top:28px;margin-top:28px}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300;color:#f5f4f0}
+.stat-lbl{font-size:9px;letter-spacing:.12em;color:#6b6b6b;text-transform:uppercase}
+.cover-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+
+/* SVG CHARTS */
+.chart-wrap{width:100%;display:flex;justify-content:center}
+svg text{font-family:'Syne',sans-serif}
+
+/* DIVIDER */
+.sep{height:1px;background:#1e1e1e;margin:28px 0}
+
+/* SPINNER */
+.spinner{width:15px;height:15px;border:2px solid #1e1e1e;border-top-color:#52b788;border-radius:50%;animation:spin .8s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* CONCORRENTES */
+.conc-remove{font-size:10px;color:#6b6b6b;cursor:pointer;background:none;border:1px solid #1e1e1e;border-radius:5px;padding:3px 10px;font-family:'Syne',sans-serif;transition:all .2s}
+.conc-remove:hover{color:#e74c3c;border-color:#e74c3c}
+
+/* REFERENCE */
+.ref-row{display:flex;gap:12px;margin-bottom:10px;font-size:12px;color:#8f8f8f}
+.ref-n{font-family:'JetBrains Mono',monospace;color:#74c69d;min-width:14px}
+
+.score-hero-card{background:linear-gradient(135deg,#0f0f0f,#141414);border:1px solid #2d6a4f;border-radius:14px;padding:44px 32px;text-align:center;margin-bottom:18px}
+.score-hero-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#6b6b6b;font-weight:600;margin-bottom:20px}
+.score-hero-desc{font-size:13px;color:#8f8f8f;line-height:1.65;max-width:380px;margin:16px auto 0}
+
+.flex-row{display:flex;align-items:center;gap:12px}
+.flex-col{display:flex;flex-direction:column;gap:8px}
+.flex-wrap{flex-wrap:wrap}
+.gap-10{gap:10px}
+.gap-14{gap:14px}
+.gap-20{gap:20px}
+.mt-8{margin-top:8px}
+.mt-12{margin-top:12px}
+.mt-16{margin-top:16px}
+.mt-20{margin-top:20px}
+.mt-24{margin-top:24px}
+.mb-0{margin-bottom:0}
+
+/* API + PDF MODULES */
+.help-text{font-size:11px;color:#6b6b6b;line-height:1.65;margin-top:6px}
+.config-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.config-note{background:rgba(212,160,23,.08);border:1px solid rgba(212,160,23,.28);border-radius:10px;padding:16px 18px;color:#c8c7c3;font-size:12px;line-height:1.7}
+.status-pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #242424;background:#141414;color:#8f8f8f;border-radius:999px;padding:7px 13px;font-family:'JetBrains Mono',monospace;font-size:10px}
+.status-pill.ok{border-color:#2d6a4f;color:#74c69d;background:rgba(82,183,136,.08)}
+.report-preview{background:#f5f4f0;color:#080808;border-radius:12px;padding:0;overflow:auto;border:1px solid #d9d6ca}
+.pdf-page{background:#f5f4f0;color:#080808;width:794px;max-width:100%;margin:0 auto;padding:36px 38px;font-family:'Syne',sans-serif;overflow:visible}
+.pdf-cover{background:#080808;color:#f5f4f0;padding:44px 42px;border-radius:0;margin:-36px -38px 30px -38px;min-height:310px;display:flex;flex-direction:column;justify-content:space-between;break-inside:avoid;page-break-inside:avoid}
+.pdf-eyebrow{font-family:'JetBrains Mono',monospace;color:#74c69d;font-size:9px;letter-spacing:.25em;text-transform:uppercase;margin-bottom:16px}
+.pdf-title{font-family:'Cormorant Garamond',serif;font-size:46px;line-height:1;font-weight:300;max-width:620px}
+.pdf-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:30px}
+.pdf-meta div{border:1px solid #242424;background:#0f0f0f;border-radius:8px;padding:12px;min-width:0}
+.pdf-k{font-size:8px;color:#6b6b6b;text-transform:uppercase;letter-spacing:.1em;margin-bottom:7px}
+.pdf-v{font-size:11px;color:#f5f4f0;font-weight:700;word-break:break-word}
+.pdf-section{margin:24px 0;break-inside:auto;page-break-inside:auto}
+.pdf-section.keep-together,.pdf-score-grid,.pdf-swot,.pdf-box,.pdf-score-card{break-inside:avoid;page-break-inside:avoid}
+.pdf-section h2{font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:400;margin-bottom:11px;color:#080808;break-after:avoid;page-break-after:avoid}
+.pdf-section p,.pdf-section li{font-size:11px;line-height:1.6;color:#252525;orphans:3;widows:3}
+.pdf-score-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.pdf-score-card{border:1px solid #d8d4c8;border-radius:10px;padding:14px;background:#fffdfa}
+.pdf-score-label{font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:#555;margin-bottom:8px}
+.pdf-score-num{font-family:'Cormorant Garamond',serif;font-size:34px;line-height:1}
+.pdf-bar{height:5px;background:#e5e1d6;border-radius:4px;overflow:hidden;margin-top:9px}.pdf-bar span{display:block;height:100%;border-radius:4px}
+.pdf-swot{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pdf-box{background:#fffdfa;border:1px solid #d8d4c8;border-radius:10px;padding:14px}.pdf-box h3{font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;color:#2d6a4f}.pdf-box p{word-break:break-word}.pdf-ai{white-space:pre-wrap;background:#fffdfa;border-left:4px solid #2d6a4f;padding:16px;border-radius:0 10px 10px 0;break-inside:auto;page-break-inside:auto;word-break:break-word}.pdf-actions .action-item{background:#fffdfa;color:#080808;border-color:#d8d4c8}.pdf-actions .action-text{color:#252525}
+.pdf-pagebreak{break-before:page;page-break-before:always}
+#print-area{display:none}
+@media print{
+  @page{size:A4;margin:12mm}
+  html,body{background:#fff!important;margin:0!important;padding:0!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .header,.nav,.content{display:none!important}
+  #print-area{display:block!important}
+  #print-area .pdf-page{width:auto!important;max-width:none!important;margin:0!important;padding:0!important;background:#f5f4f0!important;box-shadow:none!important;border:none!important;overflow:visible!important}
+  .pdf-cover{margin:0 0 22px 0!important;border-radius:0!important;padding:36px 34px!important;min-height:270px!important}
+  .pdf-title{font-size:42px!important}
+  .pdf-section{margin:20px 0!important}
+  .pdf-section h2{font-size:25px!important}
+  .pdf-section p,.pdf-section li{font-size:10.5px!important;line-height:1.55!important}
+  .pdf-ai{font-size:10.5px!important;line-height:1.55!important}
+}
+@media(max-width:760px){.config-grid,.pdf-meta,.pdf-score-grid{grid-template-columns:1fr}.pdf-swot{grid-template-columns:1fr}.pdf-page{padding:24px}.pdf-cover{margin:-24px -24px 28px -24px;padding:36px 28px}.pdf-title{font-size:40px}}
+
+
+/* MOBILE OPTIMIZATION */
+html{scroll-behavior:smooth}
+body{overflow-x:hidden}
+.field-input, select.field-input, textarea.field-input{font-size:16px}
+button,.nav-tab,.dot,.rating-dot{touch-action:manipulation}
+
+@media(max-width:900px){
+  .header{height:auto;min-height:62px;padding:12px 18px;gap:12px;align-items:center}
+  .logo-text{font-size:12px;letter-spacing:.12em;line-height:1.1}
+  .logo-sub{font-size:8px;letter-spacing:.14em;margin-top:2px}
+  .header-badge{font-size:8px;padding:4px 8px;white-space:nowrap;max-width:42vw;overflow:hidden;text-overflow:ellipsis}
+  .nav{padding:0 12px;position:sticky;top:62px;z-index:90;background:#0f0f0f}
+  .nav-tab{padding:14px 12px;font-size:9px;letter-spacing:.07em}
+  .content{padding:26px 16px;max-width:100%}
+  .page-title{font-size:34px;line-height:1.05}
+  .page-desc{font-size:13px;margin-bottom:24px}
+  .cover-grid,.g2,.g3,.g4,.g2-3,.config-grid{grid-template-columns:1fr!important;gap:18px!important}
+  .cover-hero{padding:28px 0 18px}
+  .cover-h{font-size:42px;line-height:.98}
+  .cover-sub{font-size:13px;margin-bottom:24px}
+  .cover-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:24px;padding-top:22px}
+  .cover-info{padding:15px 16px;gap:12px;align-items:flex-start}
+  .cover-info-k{font-size:9px}.cover-info-v{font-size:12px;text-align:right;word-break:break-word}
+  .card{padding:20px 16px;border-radius:12px;margin-bottom:16px}
+  .card-title{font-size:9px;letter-spacing:.12em;margin-bottom:18px}
+  .field{margin-bottom:16px}.field-label{font-size:9px;letter-spacing:.07em}
+  textarea.field-input{min-height:120px}
+  .btn{width:100%;justify-content:center;padding:14px 16px;font-size:10px;margin-bottom:8px}
+  .flex-row{align-items:stretch;flex-direction:column;gap:8px}
+  .rating-header{gap:12px}.rating-name{font-size:13px}.rating-val-badge{min-width:62px}
+  .dots-row,.rating-track{gap:6px}.dot,.rating-dot{height:12px;border-radius:999px}
+  .swot-grid{grid-template-columns:1fr!important}.swot-card{padding:18px 16px}
+  .mini-score-card{padding:16px}.mini-score-num{font-size:34px}
+  .score-hero-card{padding:30px 18px}
+  .report-preview{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .pdf-page{width:100%;padding:22px 18px;min-width:0}
+  .pdf-cover{margin:-22px -18px 24px -18px;padding:32px 22px;min-height:auto}
+  .pdf-title{font-size:34px}.pdf-meta,.pdf-score-grid,.pdf-swot{grid-template-columns:1fr!important}
+}
+
+@media(max-width:480px){
+  .header{padding:10px 14px}.header-badge{display:none}
+  .nav{top:58px;padding:0 8px}.nav-tab{padding:13px 10px;font-size:8.5px}.tab-num{width:16px;height:16px;font-size:7px}
+  .content{padding:22px 12px}.page-title{font-size:31px}.eyebrow{font-size:8.5px;letter-spacing:.18em}
+  .cover-h{font-size:37px}.cover-stats{grid-template-columns:1fr 1fr}.stat-num{font-size:30px}
+  .card{padding:18px 14px}.logo-text{font-size:11px}
+}
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo">
+    <div>
+      <div class="logo-text">Eleva Business</div>
+      <div class="logo-sub">Diagnóstico Estratégico</div>
+    </div>
+  </div>
+  <div class="header-badge">SISTEMA PROPRIETÁRIO v2.0</div>
+</div>
+
+<!-- NAV -->
+<div class="nav" id="nav"></div>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <!-- ══ CAPA ══════════════════════════════════════════════════════════ -->
+  <div class="tab-pane active" id="tab-capa">
+    <div class="cover-hero">
+      <div class="cover-grid">
+        <div>
+          <div class="cover-eyebrow">Diagnóstico Estratégico Premium</div>
+          <div class="cover-h">Análise <em>Completa</em><br>de Negócios</div>
+          <div class="cover-sub">Sistema proprietário de diagnóstico e aceleração empresarial. Identifica gargalos, gera insights estratégicos e produz recomendações executivas com inteligência artificial.</div>
+          <div class="flex-row flex-wrap gap-10">
+            <button class="btn btn-p" onclick="goTab('empresa')">▶ Iniciar Diagnóstico</button>
+            <button class="btn btn-o" onclick="goTab('score')">Ver Score Final</button>
+          </div>
+          <div class="cover-stats">
+            <div><div class="stat-num">4</div><div class="stat-lbl">Dimensões</div></div>
+            <div><div class="stat-num">24+</div><div class="stat-lbl">Critérios</div></div>
+            <div><div class="stat-num">IA</div><div class="stat-lbl">Insights</div></div>
+            <div><div class="stat-num">PDF</div><div class="stat-lbl">Exportável</div></div>
+          </div>
+        </div>
+        <div id="cover-info-col">
+          <div class="cover-info"><span class="cover-info-k">Empresa</span><span class="cover-info-v" id="ci-empresa">—</span></div>
+          <div class="cover-info"><span class="cover-info-k">Consultor</span><span class="cover-info-v" id="ci-consultor">—</span></div>
+          <div class="cover-info"><span class="cover-info-k">Data</span><span class="cover-info-v" id="ci-data">—</span></div>
+          <div class="cover-info"><span class="cover-info-k">Score Geral</span><span class="cover-info-v" id="ci-score">Pendente</span></div>
+          <div style="margin-top:14px">
+            <div class="score-bar-wrap" style="height:6px"><div class="score-bar-fill" id="ci-bar" style="width:0%"></div></div>
+            <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:9px;color:#6b6b6b;font-family:'JetBrains Mono',monospace">
+              <span>0 — Crítico</span><span id="ci-bar-label">0 pts</span><span>100 — Escalável</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ EMPRESA ════════════════════════════════════════════════════════ -->
+  <div class="tab-pane" id="tab-empresa">
+    <div class="eyebrow">Módulo 01</div>
+    <div class="page-title">Dados da Empresa</div>
+    <div class="page-desc">Preencha as informações fundamentais do cliente para contextualizar o diagnóstico.</div>
+    <div class="card">
+      <div class="card-title">Identificação</div>
+      <div class="g2">
+        <div class="field"><label class="field-label">Nome / Razão Social</label><input class="field-input" id="f-nome" placeholder="Ex: Acme Soluções Ltda" oninput="syncCover()"/></div>
+        <div class="field"><label class="field-label">Segmento de Atuação</label><input class="field-input" id="f-segmento" placeholder="Ex: Varejo, SaaS, Serviços..."/></div>
+        <div class="field"><label class="field-label">Cidade / UF</label><input class="field-input" id="f-cidade" placeholder="Ex: São Paulo, SP"/></div>
+        <div class="field"><label class="field-label">Tempo de Mercado</label><input class="field-input" id="f-tempo" placeholder="Ex: 3 anos"/></div>
+        <div class="field"><label class="field-label">Faturamento Estimado / Mês</label><input class="field-input" id="f-faturamento" placeholder="Ex: R$ 80.000"/></div>
+        <div class="field"><label class="field-label">Nº de Funcionários</label><input class="field-input" id="f-funcionarios" placeholder="Ex: 12"/></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Presença Digital</div>
+      <div class="g2">
+        <div class="field"><label class="field-label">Instagram</label><input class="field-input" id="f-ig" placeholder="@handle"/></div>
+        <div class="field"><label class="field-label">Site / URL</label><input class="field-input" id="f-site" placeholder="https://..."/></div>
+      </div>
+      <div class="field"><label class="field-label">Principais Serviços / Produtos</label><textarea class="field-input" id="f-servicos" placeholder="Descreva os principais produtos ou serviços oferecidos pela empresa..."></textarea></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Consultor Responsável</div>
+      <div class="g2">
+        <div class="field"><label class="field-label">Nome do Consultor</label><input class="field-input" id="f-consultor" placeholder="Nome completo" oninput="syncCover()"/></div>
+        <div class="field"><label class="field-label">Data do Diagnóstico</label><input class="field-input" id="f-data" placeholder="dd/mm/aaaa" oninput="syncCover()"/></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ POSICIONAMENTO ════════════════════════════════════════════════ -->
+  <div class="tab-pane" id="tab-posicionamento">
+    <div class="eyebrow">Diagnóstico — 02</div>
+    <div class="page-title">Posicionamento</div>
+    <div class="page-desc">Avalie cada dimensão de 1 a 5. O score é calculado automaticamente.</div>
+    <div class="g2-3" style="align-items:start">
+      <div class="card">
+        <div class="card-title">Avaliação</div>
+        <div id="ratings-posicionamento"></div>
+      </div>
+      <div>
+        <div class="card" style="text-align:center;padding:32px" id="score-card-posicionamento">
+          <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#6b6b6b;font-weight:600;margin-bottom:20px">Score Posicionamento</div>
+          <div style="display:flex;justify-content:center;margin-bottom:16px"><canvas id="circle-posicionamento" width="110" height="110"></canvas></div>
+          <div id="badge-posicionamento"></div>
+          <div class="score-bar-wrap" style="margin-top:18px;height:5px"><div class="score-bar-fill" id="bar-posicionamento" style="width:0%"></div></div>
+        </div>
+        <div class="card mt-0">
+          <div class="card-title">Referência</div>
+          <div id="ref-table"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ MARKETING ═════════════════════════════════════════════════════ -->
+  <div class="tab-pane" id="tab-marketing">
+    <div class="eyebrow">Diagnóstico — 03</div>
+    <div class="page-title">Marketing</div>
+    <div class="page-desc">Avalie cada dimensão de 1 a 5. O score é calculado automaticamente.</div>
+    <div class="g2-3" style="align-items:start">
+      <div class="card"><div class="card-title">Avaliação</div><div id="ratings-marketing"></div></div>
+      <div>
+        <div class="card" style="text-align:center;padding:32px">
+          <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#6b6b6b;font-weight:600;margin-bottom:20px">Score Marketing</div>
+          <div style="display:flex;justify-content:center;margin-bottom:16px"><canvas id="circle-marketing" width="110" height="110"></canvas></div>
+          <div id="badge-marketing"></div>
+          <div class="score-bar-wrap" style="margin-top:18px;height:5px"><div class="score-bar-fill" id="bar-marketing" style="width:0%"></div></div>
+        </div>
+        <div class="card"><div class="card-title">Referência</div><div class="ref-table-inner"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ COMERCIAL ══════════════════════════════════════════════════════ -->
+  <div class="tab-pane" id="tab-comercial">
+    <div class="eyebrow">Diagnóstico — 04</div>
+    <div class="page-title">Comercial</div>
+    <div class="page-desc">Avalie cada dimensão de 1 a 5. O score é calculado automaticamente.</div>
+    <div class="g2-3" style="align-items:start">
+      <div class="card"><div class="card-title">Avaliação</div><div id="ratings-comercial"></div></div>
+      <div>
+        <div class="card" style="text-align:center;padding:32px">
+          <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#6b6b6b;font-weight:600;margin-bottom:20px">Score Comercial</div>
+          <div style="display:flex;justify-content:center;margin-bottom:16px"><canvas id="circle-comercial" width="110" height="110"></canvas></div>
+          <div id="badge-comercial"></div>
+          <div class="score-bar-wrap" style="margin-top:18px;height:5px"><div class="score-bar-fill" id="bar-comercial" style="width:0%"></div></div>
+        </div>
+        <div class="card"><div class="card-title">Referência</div><div class="ref-table-inner"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ OPERACIONAL ════════════════════════════════════════════════════ -->
+  <div class="tab-pane" id="tab-operacional">
+    <div class="eyebrow">Diagnóstico — 05</div>
+    <div class="page-title">Operacional</div>
+    <div class="page-desc">Avalie cada dimensão de 1 a 5. O score é calculado automaticamente.</div>
+    <div class="g2-3" style="align-items:start">
+      <div class="card"><div class="card-title">Avaliação</div><div id="ratings-operacional"></div></div>
+      <div>
+        <div class="card" style="text-align:center;padding:32px">
+          <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#6b6b6b;font-weight:600;margin-bottom:20px">Score Operacional</div>
+          <div style="display:flex;justify-content:center;margin-bottom:16px"><canvas id="circle-operacional" width="110" height="110"></canvas></div>
+          <div id="badge-operacional"></div>
+          <div class="score-bar-wrap" style="margin-top:18px;height:5px"><div class="score-bar-fill" id="bar-operacional" style="width:0%"></div></div>
+        </div>
+        <div class="card"><div class="card-title">Referência</div><div class="ref-table-inner"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SWOT ═══════════════════════════════════════════════════════════ -->
+  <div class="tab-pane" id="tab-swot">
+    <div class="eyebrow">Módulo 06</div>
+    <div class="page-title">Análise SWOT</div>
+    <div class="page-desc">Mapeie os fatores internos e externos que impactam o negócio.</div>
+    <div class="swot-grid">
+      <div class="swot-card sf"><div class="swot-label">↑ Forças</div><textarea class="swot-input" id="sw-forcas" placeholder="Liste as principais forças internas da empresa..."></textarea></div>
+      <div class="swot-card sw"><div class="swot-label">↓ Fraquezas</div><textarea class="swot-input" id="sw-fraquezas" placeholder="Identifique as fraquezas e pontos críticos..."></textarea></div>
+      <div class="swot-card so"><div class="swot-label">→ Oportunidades</div><textarea class="swot-input" id="sw-oportunidades" placeholder="Oportunidades de mercado e tendências favoráveis..."></textarea></div>
+      <div class="swot-card sa"><div class="swot-label">⚠ Ameaças</div><textarea class="swot-input" id="sw-ameacas" placeholder="Riscos externos, concorrência e ameaças ao negócio..."></textarea></div>
+    </div>
+    <button class="btn btn-p" id="btn-ai-insights" onclick="runAI('insights')">✦ Gerar Análise com IA</button>
+    <div id="ai-insights-panel" style="display:none" class="ai-panel">
+      <div class="ai-header"><div class="ai-icon">✦</div><div class="ai-title">Análise Estratégica — IA Eleva</div></div>
+      <div class="ai-text" id="ai-insights-text"></div>
+    </div>
+  </div>
+
+  <!-- ══ CONCORRÊNCIA ═══════════════════════════════════════════════════ -->
+  <div class="tab-pane" id="tab-concorrencia">
+    <div class="eyebrow">Módulo 07</div>
+    <div class="page-title">Análise de Concorrência</div>
+    <div class="page-desc">Mapeie os principais concorrentes e o posicionamento competitivo no mercado.</div>
+    <div id="concorrentes-list"></div>
+    <button class="btn btn-ghost" onclick="addConcorrente()">+ Adicionar Concorrente</button>
+  </div>
+
+  <!-- ══ SCORE FINAL ════════════════════════════════════════════════════ -->
+  <div class="tab-pane" id="tab-score">
+    <div class="eyebrow">Resultado Final</div>
+    <div class="page-title">Score Final</div>
+    <div class="page-desc">Resultado consolidado do diagnóstico estratégico completo da empresa.</div>
+
+    <div class="score-hero-card">
+      <div class="score-hero-label" id="sh-empresa-nome">Score Geral — Empresa</div>
+      <div style="display:flex;justify-content:center;margin-bottom:18px"><canvas id="circle-geral" width="160" height="160"></canvas></div>
+      <div id="badge-geral" style="display:flex;justify-content:center"></div>
+      <div class="score-hero-desc" id="sh-desc">Preencha os diagnósticos para ver o resultado.</div>
+    </div>
+
+    <div class="g4" style="margin-bottom:18px" id="mini-scores"></div>
+
+    <div class="g2" style="margin-bottom:18px">
+      <div class="card"><div class="card-title">Radar Estratégico</div><canvas id="radar-chart" width="400" height="280"></canvas></div>
+      <div class="card"><div class="card-title">Scores por Dimensão</div><canvas id="bar-chart" width="400" height="280"></canvas></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Plano de Ação Estratégico</div>
+      <div class="flex-row flex-wrap gap-10" style="margin-bottom:18px">
+        <button class="btn btn-p" id="btn-ai-plan" onclick="runAI('plan')">✦ Gerar Plano de Ação com IA</button>
+        <button class="btn btn-o" id="btn-ai-diag" onclick="runAI('insights')">✦ Diagnóstico Executivo</button>
+      </div>
+      <div id="ai-plan-output"></div>
+    </div>
+
+    <div id="ai-diag-panel" style="display:none" class="ai-panel">
+      <div class="ai-header"><div class="ai-icon">✦</div><div class="ai-title">Diagnóstico Executivo — IA Eleva</div></div>
+      <div class="ai-text" id="ai-diag-text"></div>
+    </div>
+
+    <div class="sep"></div>
+    <div class="flex-row flex-wrap gap-14">
+      <div class="flex-row gap-10"><span class="badge badge-c"><span class="badge-dot" style="background:#e74c3c"></span>Crítico</span><span style="font-size:9px;color:#6b6b6b;font-family:'JetBrains Mono',monospace">0 – 40 pts</span></div>
+      <div class="flex-row gap-10"><span class="badge badge-g"><span class="badge-dot" style="background:#f0c040"></span>Em Crescimento</span><span style="font-size:9px;color:#6b6b6b;font-family:'JetBrains Mono',monospace">41 – 70 pts</span></div>
+      <div class="flex-row gap-10"><span class="badge badge-s"><span class="badge-dot" style="background:#52b788"></span>Escalável</span><span style="font-size:9px;color:#6b6b6b;font-family:'JetBrains Mono',monospace">71 – 100 pts</span></div>
+    </div>
+  </div>
+
+
+  <!-- ══ IA / API ════════════════════════════════════════════════════════ -->
+  <div class="tab-pane" id="tab-config">
+    <div class="eyebrow">Configuração</div>
+    <div class="page-title">API da IA</div>
+    <div class="page-desc">Configure como o sistema deve chamar a inteligência artificial para gerar o diagnóstico e o plano de ação.</div>
+
+    <div class="card">
+      <div class="card-title">Conexão da IA</div>
+      <div class="config-grid">
+        <div class="field"><label class="field-label">Provedor</label><select class="field-input" id="cfg-provider"><option value="openrouter">OpenRouter</option><option value="anthropic">Anthropic direto</option><option value="webhook">Webhook próprio</option></select><div class="help-text">Para uso real com cliente, o mais seguro é usar webhook próprio. Chave no navegador fica exposta.</div></div>
+        <div class="field"><label class="field-label">Modelo</label><input class="field-input" id="cfg-model" value="anthropic/claude-3.5-sonnet" placeholder="Ex: anthropic/claude-3.5-sonnet"/></div>
+        <div class="field"><label class="field-label">API Key</label><input class="field-input" id="cfg-key" type="password" placeholder="Cole a chave da API aqui"/></div>
+        <div class="field"><label class="field-label">URL do Webhook / Backend</label><input class="field-input" id="cfg-webhook" placeholder="https://seu-backend.com/diagnostico"/></div>
+      </div>
+      <div class="flex-row flex-wrap gap-10 mt-12">
+        <button class="btn btn-p" onclick="saveConfig()">Salvar Configuração</button>
+        <button class="btn btn-o" onclick="testAIConnection()">Testar IA</button>
+        <span class="status-pill" id="cfg-status">Não configurado</span>
+      </div>
+    </div>
+
+    <div class="config-note">
+      Importante: esta versão funciona como arquivo único para teste e apresentação. Para produção, o ideal é criar um backend simples para guardar a chave da API com segurança e o HTML chamar apenas esse backend.
+    </div>
+  </div>
+
+  <!-- ══ PDF ═════════════════════════════════════════════════════════════ -->
+  <div class="tab-pane" id="tab-pdf">
+    <div class="eyebrow">Exportação</div>
+    <div class="page-title">Relatório PDF</div>
+    <div class="page-desc">Gere uma prévia executiva com os dados finais do diagnóstico e exporte em PDF.</div>
+    <div class="flex-row flex-wrap gap-10" style="margin-bottom:18px">
+      <button class="btn btn-p" onclick="renderPDFPreview()">Atualizar Prévia</button>
+      <button class="btn btn-o" onclick="exportPDF()">Baixar PDF</button>
+      <button class="btn btn-ghost" onclick="window.print()">Imprimir / Salvar Manual</button>
+    </div>
+    <div class="report-preview"><div id="pdf-preview" class="pdf-page"></div></div>
+  </div>
+
+</div><!-- /content -->
+<div id="print-area"><div id="print-report" class="pdf-page"></div></div>
+
+<script>
+// ══ STATE ══════════════════════════════════════════════════════════════════════
+const state = {
+  ratings: { posicionamento:{}, marketing:{}, comercial:{}, operacional:{} },
+  concorrentes: [],
+  aiTexts: { insights:'', plan:'' },
+};
+
+// ══ CONFIG ═════════════════════════════════════════════════════════════════════
+const DIAGS = {
+  posicionamento: { label:'Posicionamento', fields:[
+    {key:'identidade_visual', name:'Identidade Visual', desc:'Qualidade, consistência e profissionalismo da marca'},
+    {key:'autoridade', name:'Percepção de Autoridade', desc:'Como o mercado percebe a empresa como referência'},
+    {key:'comunicacao', name:'Clareza de Comunicação', desc:'Clareza da proposta de valor e messaging'},
+    {key:'consistencia', name:'Consistência da Marca', desc:'Uniformidade em todos os pontos de contato'},
+    {key:'diferenciacao', name:'Diferenciação', desc:'Quão única é a empresa frente aos concorrentes'},
+    {key:'presenca_digital', name:'Presença Digital', desc:'Qualidade e abrangência da presença online'},
+  ]},
+  marketing: { label:'Marketing', fields:[
+    {key:'frequencia', name:'Frequência de Postagens', desc:'Regularidade e consistência de publicações'},
+    {key:'qualidade_conteudo', name:'Qualidade do Conteúdo', desc:'Nível criativo, estratégico e editorial'},
+    {key:'trafego_pago', name:'Tráfego Pago', desc:'Uso e eficiência de anúncios pagos'},
+    {key:'estrategia', name:'Estratégia de Marketing', desc:'Clareza e direcionamento estratégico'},
+    {key:'geracao_demanda', name:'Geração de Demanda', desc:'Capacidade de atrair novos leads'},
+    {key:'funil', name:'Funil de Marketing', desc:'Estrutura e funcionamento do funil'},
+  ]},
+  comercial: { label:'Comercial', fields:[
+    {key:'velocidade', name:'Velocidade de Atendimento', desc:'Tempo de resposta a leads e prospects'},
+    {key:'estrutura', name:'Estrutura Comercial', desc:'Time, processos e organização de vendas'},
+    {key:'crm', name:'CRM e Gestão', desc:'Uso de ferramentas de gestão de relacionamento'},
+    {key:'followup', name:'Follow-up', desc:'Qualidade e consistência do acompanhamento'},
+    {key:'conversao', name:'Taxa de Conversão', desc:'Eficiência em converter leads em clientes'},
+    {key:'abordagem', name:'Abordagem Comercial', desc:'Qualidade da proposta e pitch de vendas'},
+    {key:'processo', name:'Processo Comercial', desc:'Existência e eficiência do processo documentado'},
+  ]},
+  operacional: { label:'Operacional', fields:[
+    {key:'organizacao', name:'Organização Interna', desc:'Clareza de papéis e responsabilidades'},
+    {key:'processos', name:'Processos Documentados', desc:'Padronização e documentação de processos'},
+    {key:'automacoes', name:'Automações', desc:'Uso de automações para ganho de eficiência'},
+    {key:'produtividade', name:'Produtividade', desc:'Eficiência operacional do time'},
+    {key:'gestao', name:'Gestão e Indicadores', desc:'Uso de dados e métricas para decisão'},
+  ]},
+};
+
+const RATING_LABELS = ['—','Muito Baixo','Baixo','Médio','Alto','Excelente'];
+const RATING_COLORS = ['#3a3a3a','#c0392b','#d4621b','#d4a017','#40916c','#52b788'];
+const TABS = [
+  {id:'capa',label:'Capa'},{id:'empresa',label:'Empresa'},
+  {id:'posicionamento',label:'Posicionamento'},{id:'marketing',label:'Marketing'},
+  {id:'comercial',label:'Comercial'},{id:'operacional',label:'Operacional'},
+  {id:'swot',label:'SWOT'},{id:'concorrencia',label:'Concorrência'},{id:'score',label:'Score Final'},
+  {id:'config',label:'IA / API'},{id:'pdf',label:'PDF'},
+];
+
+// ══ HELPERS ════════════════════════════════════════════════════════════════════
+function scoreColor(s){ return s>=71?'#52b788':s>=41?'#d4a017':'#c0392b'; }
+function scoreLevel(s){ return s>=71?'Escalável':s>=41?'Em Crescimento':'Crítico'; }
+function scoreBadgeCls(s){ return s>=71?'badge-s':s>=41?'badge-g':'badge-c'; }
+
+function calcScore(key){
+  const vals = Object.values(state.ratings[key]).filter(v=>v>0);
+  if(!vals.length) return 0;
+  return Math.round((vals.reduce((a,b)=>a+b,0)/vals.length)*20);
+}
+function allScores(){
+  return {
+    posicionamento: calcScore('posicionamento'),
+    marketing: calcScore('marketing'),
+    comercial: calcScore('comercial'),
+    operacional: calcScore('operacional'),
+  };
+}
+function geralScore(){
+  const s = allScores();
+  return Math.round(Object.values(s).reduce((a,b)=>a+b,0)/4);
+}
+
+// ══ NAV ════════════════════════════════════════════════════════════════════════
+function buildNav(){
+  const nav = document.getElementById('nav');
+  nav.innerHTML = TABS.map((t,i)=>`
+    <button class="nav-tab${i===0?' active':''}" id="ntab-${t.id}" onclick="goTab('${t.id}')">
+      <div class="tab-num">${String(i+1).padStart(2,'0')}</div>${t.label}
+    </button>`).join('');
+}
+
+function goTab(id){
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  const btn = document.getElementById('ntab-'+id);
+  if(btn) btn.classList.add('active');
+  if(id==='score') updateScoreTab();
+  if(id==='pdf') renderPDFPreview();
+}
+
+// ══ RATING DOTS ════════════════════════════════════════════════════════════════
+function buildRatings(diagKey){
+  const container = document.getElementById('ratings-'+diagKey);
+  if(!container) return;
+  container.innerHTML = '';
+  DIAGS[diagKey].fields.forEach(f=>{
+    const div = document.createElement('div');
+    div.className = 'rating-row';
+    div.innerHTML = `
+      <div class="rating-header">
+        <span class="rating-name">${f.name}</span>
+        <span class="rating-val-badge" id="badge-${diagKey}-${f.key}" style="color:#6b6b6b;border-color:#1e1e1e;background:#141414">—</span>
+      </div>
+      <div class="rating-desc-txt">${f.desc}</div>
+      <div class="dots-row" id="dots-${diagKey}-${f.key}">
+        ${[1,2,3,4,5].map(n=>`<div class="dot" data-v="${n}" data-diag="${diagKey}" data-key="${f.key}"></div>`).join('')}
+      </div>`;
+    container.appendChild(div);
+  });
+  container.querySelectorAll('.dot').forEach(dot=>{
+    dot.addEventListener('click', function(){
+      const v = parseInt(this.dataset.v);
+      const dk = this.dataset.diag;
+      const k = this.dataset.key;
+      const cur = state.ratings[dk][k]||0;
+      state.ratings[dk][k] = (cur===v)?0:v;
+      renderDots(dk, k);
+      updateCircle(dk);
+      syncCover();
+    });
+  });
+}
+
+function renderDots(diagKey, fieldKey){
+  const val = state.ratings[diagKey][fieldKey]||0;
+  const dots = document.querySelectorAll(`#dots-${diagKey}-${fieldKey} .dot`);
+  const badge = document.getElementById(`badge-${diagKey}-${fieldKey}`);
+  const color = val>0?RATING_COLORS[val]:'#3a3a3a';
+  dots.forEach((d,i)=>{
+    d.style.background = i<val ? color : '#161616';
+  });
+  if(badge){
+    badge.textContent = RATING_LABELS[val];
+    badge.style.color = val>0?color:'#6b6b6b';
+    badge.style.borderColor = val>0?color+'55':'#1e1e1e';
+    badge.style.background = val>0?color+'18':'#141414';
+  }
+}
+
+// ══ CIRCLE CHART ═══════════════════════════════════════════════════════════════
+function drawCircle(canvasId, value, size=110){
+  const canvas = document.getElementById(canvasId);
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const cx = size/2, cy = size/2, r = size/2-7;
+  const color = scoreColor(value);
+  ctx.clearRect(0,0,size,size);
+  // Track
+  ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);
+  ctx.strokeStyle='#1e1e1e';ctx.lineWidth=5;ctx.stroke();
+  // Fill
+  const startAngle = -Math.PI/2;
+  const endAngle = startAngle + (value/100)*Math.PI*2;
+  ctx.beginPath();ctx.arc(cx,cy,r,startAngle,endAngle);
+  ctx.strokeStyle=color;ctx.lineWidth=5;ctx.lineCap='round';ctx.stroke();
+  // Text
+  const fontSize = size>=150?26:20;
+  ctx.fillStyle='#f5f4f0';ctx.font=`300 ${fontSize}px 'Cormorant Garamond',serif`;
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(value, cx, cy-4);
+  ctx.fillStyle='#6b6b6b';ctx.font=`400 8px 'Syne',sans-serif`;
+  ctx.fillText('SCORE', cx, cy+fontSize*0.7);
+}
+
+function updateCircle(diagKey){
+  const s = calcScore(diagKey);
+  drawCircle('circle-'+diagKey, s);
+  const badge = document.getElementById('badge-'+diagKey);
+  if(badge) badge.innerHTML = `<span class="badge ${scoreBadgeCls(s)}"><span class="badge-dot" style="background:${scoreColor(s)}"></span>${scoreLevel(s)}</span>`;
+  const bar = document.getElementById('bar-'+diagKey);
+  if(bar){ bar.style.width=s+'%'; bar.style.background=scoreColor(s); }
+}
+
+// ══ RADAR CHART ════════════════════════════════════════════════════════════════
+function drawRadar(scores){
+  const canvas = document.getElementById('radar-chart');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W=canvas.width, H=canvas.height;
+  const cx=W/2, cy=H/2, R=Math.min(cx,cy)-50;
+  const keys = ['posicionamento','marketing','comercial','operacional'];
+  const labels = ['Posicion.','Marketing','Comercial','Operacional'];
+  const n = keys.length;
+  ctx.clearRect(0,0,W,H);
+  // Grid
+  [0.25,0.5,0.75,1].forEach(pct=>{
+    ctx.beginPath();
+    for(let i=0;i<n;i++){
+      const a = (i/n)*Math.PI*2 - Math.PI/2;
+      const x = cx+Math.cos(a)*R*pct;
+      const y = cy+Math.sin(a)*R*pct;
+      i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle='#1e1e1e';ctx.lineWidth=1;ctx.stroke();
+  });
+  // Axes
+  for(let i=0;i<n;i++){
+    const a=(i/n)*Math.PI*2-Math.PI/2;
+    ctx.beginPath();ctx.moveTo(cx,cy);
+    ctx.lineTo(cx+Math.cos(a)*R, cy+Math.sin(a)*R);
+    ctx.strokeStyle='#1e1e1e';ctx.lineWidth=1;ctx.stroke();
+  }
+  // Labels
+  ctx.fillStyle='#8f8f8f';ctx.font="11px 'Syne',sans-serif";ctx.textAlign='center';
+  for(let i=0;i<n;i++){
+    const a=(i/n)*Math.PI*2-Math.PI/2;
+    const lx=cx+Math.cos(a)*(R+28);
+    const ly=cy+Math.sin(a)*(R+28);
+    ctx.fillText(labels[i],lx,ly+4);
+  }
+  // Data
+  ctx.beginPath();
+  for(let i=0;i<n;i++){
+    const a=(i/n)*Math.PI*2-Math.PI/2;
+    const pct=(scores[keys[i]]||0)/100;
+    const x=cx+Math.cos(a)*R*pct;
+    const y=cy+Math.sin(a)*R*pct;
+    i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  }
+  ctx.closePath();
+  ctx.fillStyle='rgba(82,183,136,0.18)';ctx.fill();
+  ctx.strokeStyle='#52b788';ctx.lineWidth=2;ctx.stroke();
+  // Dots
+  for(let i=0;i<n;i++){
+    const a=(i/n)*Math.PI*2-Math.PI/2;
+    const pct=(scores[keys[i]]||0)/100;
+    const x=cx+Math.cos(a)*R*pct;
+    const y=cy+Math.sin(a)*R*pct;
+    ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);
+    ctx.fillStyle='#52b788';ctx.fill();
+  }
+}
+
+// ══ BAR CHART ══════════════════════════════════════════════════════════════════
+function drawBars(scores){
+  const canvas = document.getElementById('bar-chart');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W=canvas.width, H=canvas.height;
+  ctx.clearRect(0,0,W,H);
+  const keys=['posicionamento','marketing','comercial','operacional'];
+  const labels=['Posicionamento','Marketing','Comercial','Operacional'];
+  const labelW=110, barH=24, gap=28, startY=30;
+  keys.forEach((k,i)=>{
+    const s=scores[k]||0;
+    const y=startY+i*(barH+gap);
+    const maxW=W-labelW-30;
+    const bw=(s/100)*maxW;
+    const color=scoreColor(s);
+    // Label
+    ctx.fillStyle='#c8c7c3';ctx.font="12px 'Syne',sans-serif";ctx.textAlign='right';
+    ctx.fillText(labels[i],labelW-10,y+barH/2+4);
+    // Background
+    ctx.fillStyle='#161616';
+    ctx.roundRect(labelW,y,maxW,barH,4);ctx.fill();
+    // Bar
+    if(bw>0){
+      ctx.fillStyle=color;
+      ctx.roundRect(labelW,y,bw,barH,4);ctx.fill();
+    }
+    // Value
+    ctx.fillStyle='#f5f4f0';ctx.font="bold 11px 'JetBrains Mono',monospace";ctx.textAlign='left';
+    ctx.fillText(s,labelW+maxW+8,y+barH/2+4);
+  });
+}
+
+// ══ SCORE TAB ══════════════════════════════════════════════════════════════════
+function updateScoreTab(){
+  const s = allScores();
+  const g = geralScore();
+  // Hero
+  drawCircle('circle-geral', g, 160);
+  const nome = document.getElementById('f-nome')?.value||'';
+  document.getElementById('sh-empresa-nome').textContent = `Score Geral${nome?' — '+nome:''}`;
+  document.getElementById('badge-geral').innerHTML = `<span class="badge ${scoreBadgeCls(g)}" style="font-size:12px;padding:7px 18px"><span class="badge-dot" style="background:${scoreColor(g)}"></span>${scoreLevel(g)}</span>`;
+  const descs = {
+    c:'Situação crítica detectada. Intervenção estratégica prioritária recomendada.',
+    g:'Empresa em fase de crescimento. Existem lacunas estruturais que limitam o potencial de escala.',
+    s:'Empresa bem estruturada, pronta para escalar com estratégia focada em aceleração.',
+  };
+  document.getElementById('sh-desc').textContent = g>=71?descs.s:g>=41?descs.g:descs.c;
+  // Mini scores
+  const mini = document.getElementById('mini-scores');
+  mini.innerHTML = Object.entries(s).map(([k,v])=>`
+    <div class="mini-score-card">
+      <div class="mini-score-label">${DIAGS[k].label}</div>
+      <div class="mini-score-num" style="color:${scoreColor(v)}">${v}</div>
+      <div class="score-bar-wrap"><div class="score-bar-fill" style="width:${v}%;background:${scoreColor(v)}"></div></div>
+      <div class="mini-score-level">${scoreLevel(v)}</div>
+    </div>`).join('');
+  // Charts
+  drawRadar(s);
+  drawBars(s);
+  syncCover();
+  loadConfig();
+  renderPDFPreview();
+}
+
+// ══ COVER SYNC ═════════════════════════════════════════════════════════════════
+function syncCover(){
+  const nome = document.getElementById('f-nome')?.value||'—';
+  const consultor = document.getElementById('f-consultor')?.value||'—';
+  const data = document.getElementById('f-data')?.value||new Date().toLocaleDateString('pt-BR');
+  const g = geralScore();
+  document.getElementById('ci-empresa').textContent = nome;
+  document.getElementById('ci-consultor').textContent = consultor;
+  document.getElementById('ci-data').textContent = data;
+  document.getElementById('ci-score').textContent = g>0?`${g}/100`:'Pendente';
+  document.getElementById('ci-bar').style.width = g+'%';
+  document.getElementById('ci-bar').style.background = g>0?scoreColor(g):'#1e1e1e';
+  document.getElementById('ci-bar-label').textContent = g+' pts';
+}
+
+// ══ CONCORRENTES ═══════════════════════════════════════════════════════════════
+let concCount = 0;
+function addConcorrente(){
+  const id = ++concCount;
+  const list = document.getElementById('concorrentes-list');
+  const div = document.createElement('div');
+  div.className = 'card';
+  div.id = 'conc-'+id;
+  div.innerHTML = `
+    <div class="card-title">Concorrente ${String(id).padStart(2,'0')}
+      <button class="conc-remove" onclick="removeConcorrente(${id})">Remover</button>
+    </div>
+    <div class="g2">
+      <div class="field"><label class="field-label">Nome / Marca</label><input class="field-input" placeholder="Nome do concorrente"/></div>
+      <div class="field"><label class="field-label">Percepção de Mercado</label><input class="field-input" placeholder="Como o mercado os vê"/></div>
+      <div class="field"><label class="field-label">Diferencial Deles</label><input class="field-input" placeholder="O que os torna competitivos"/></div>
+      <div class="field"><label class="field-label">Ponto Fraco</label><input class="field-input" placeholder="Vulnerabilidades percebidas"/></div>
+    </div>`;
+  list.appendChild(div);
+}
+function removeConcorrente(id){
+  const el = document.getElementById('conc-'+id);
+  if(el) el.remove();
+}
+
+// ══ REFERENCE TABLE ════════════════════════════════════════════════════════════
+function buildRefTable(container){
+  container.innerHTML = [['1','Muito Baixo — Inexistente ou crítico'],['2','Baixo — Estrutura mínima'],['3','Médio — Funcionando, sem otimização'],['4','Alto — Bem estruturado'],['5','Excelente — Referência de mercado']].map(([n,d])=>`<div class="ref-row"><span class="ref-n">${n}</span><span>${d}</span></div>`).join('');
+}
+
+
+function cleanApiKey(key){
+  return String(key || '')
+    .trim()
+    .replace(/^Bearer\s+/i, '')
+    .replace(/^['"]|['"]$/g, '')
+    .replace(/\s+/g, '');
+}
+async function apiError(res, prefix){
+  let msg = prefix + ': ' + res.status;
+  try{
+    const data = await res.clone().json();
+    const detail = data?.error?.message || data?.message || data?.error || '';
+    if(detail) msg += ' • ' + detail;
+  }catch(e){
+    try{
+      const txt = await res.text();
+      if(txt) msg += ' • ' + txt.slice(0,160);
+    }catch(_e){}
+  }
+  throw new Error(msg);
+}
+
+// ══ CONFIG + EXPORT HELPERS ═════════════════════════════════════════════════════
+function saveConfig(){
+  const cfg = {
+    provider: document.getElementById('cfg-provider')?.value || 'openrouter',
+    model: document.getElementById('cfg-model')?.value || '',
+    key: cleanApiKey(document.getElementById('cfg-key')?.value || ''),
+    webhook: document.getElementById('cfg-webhook')?.value || ''
+  };
+  localStorage.setItem('eleva_ai_config', JSON.stringify(cfg));
+  updateConfigStatus();
+}
+function loadConfig(){
+  try{
+    const cfg = JSON.parse(localStorage.getItem('eleva_ai_config')||'{}');
+    if(cfg.provider) document.getElementById('cfg-provider').value = cfg.provider;
+    if(cfg.model) document.getElementById('cfg-model').value = cfg.model;
+    if(cfg.key) document.getElementById('cfg-key').value = cfg.key;
+    if(cfg.webhook) document.getElementById('cfg-webhook').value = cfg.webhook;
+  }catch(e){}
+  updateConfigStatus();
+}
+function getConfig(){
+  return {
+    provider: document.getElementById('cfg-provider')?.value || 'openrouter',
+    model: document.getElementById('cfg-model')?.value || 'anthropic/claude-3.5-sonnet',
+    key: cleanApiKey(document.getElementById('cfg-key')?.value || ''),
+    webhook: document.getElementById('cfg-webhook')?.value || ''
+  };
+}
+function updateConfigStatus(){
+  const cfg=getConfig();
+  const el=document.getElementById('cfg-status'); if(!el) return;
+  const ready = cfg.provider==='webhook' ? !!cfg.webhook : !!cfg.key;
+  el.className='status-pill'+(ready?' ok':'');
+  el.textContent = ready ? `Configurado: ${cfg.provider}` : 'Não configurado';
+}
+async function callAI(prompt){
+  const cfg=getConfig();
+  if(cfg.provider==='webhook'){
+    if(!cfg.webhook) throw new Error('Webhook não configurado.');
+    const res=await fetch(cfg.webhook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,model:cfg.model,diagnostico:getDiagnosticData()})});
+    if(!res.ok) throw new Error('Erro no webhook: '+res.status);
+    const data=await res.json();
+    return data.text || data.response || data.content || JSON.stringify(data,null,2);
+  }
+  if(!cfg.key) throw new Error('API Key não configurada. Abra a aba IA / API.');
+  if(cfg.provider==='openrouter'){
+    const res=await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+cfg.key,'HTTP-Referer':location.origin || 'http://localhost','X-Title':'Eleva Business Diagnostico'},body:JSON.stringify({model:(cfg.model||'openai/gpt-5-mini').trim(),messages:[{role:'user',content:prompt}],temperature:.4,max_tokens:1400})});
+    if(!res.ok) await apiError(res, 'Erro OpenRouter');
+    const data=await res.json();
+    return data.choices?.[0]?.message?.content || 'Sem resposta.';
+  }
+  const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':cfg.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:cfg.model||'claude-3-5-sonnet-20241022',max_tokens:1400,messages:[{role:'user',content:prompt}]})});
+  if(!res.ok) await apiError(res, 'Erro Anthropic');
+  const data=await res.json();
+  return data.content?.map(b=>b.text||'').join('') || 'Sem resposta.';
+}
+async function testAIConnection(){
+  saveConfig();
+  const el=document.getElementById('cfg-status');
+  el.className='status-pill'; el.textContent='Testando...';
+  try{ await callAI('Responda apenas: conexão ativa.'); el.className='status-pill ok'; el.textContent='IA conectada'; }
+  catch(e){ el.className='status-pill'; el.textContent=e.message; }
+}
+function safeText(id, fallback='—'){ return (document.getElementById(id)?.value || fallback).replace(/[<>&]/g, m=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[m])); }
+function getDiagnosticData(){
+  const s=allScores(), g=geralScore();
+  return {empresa:safeText('f-nome'),segmento:safeText('f-segmento'),cidade:safeText('f-cidade'),consultor:safeText('f-consultor'),data:safeText('f-data',new Date().toLocaleDateString('pt-BR')),score:g,nivel:scoreLevel(g),scores:s,
+    swot:{forcas:safeText('sw-forcas','Não preenchido'),fraquezas:safeText('sw-fraquezas','Não preenchido'),oportunidades:safeText('sw-oportunidades','Não preenchido'),ameacas:safeText('sw-ameacas','Não preenchido')},
+    ai:{insights:document.getElementById('ai-insights-text')?.textContent||document.getElementById('ai-diag-text')?.textContent||'Gere a análise com IA para preencher esta seção.', plan:document.getElementById('ai-plan-output')?.innerText||'Gere o plano de ação com IA para preencher esta seção.'}}
+}
+function reportHTML(){
+  const d=getDiagnosticData(); const s=d.scores;
+  const scoreCards=Object.entries(s).map(([k,v])=>`<div class="pdf-score-card"><div class="pdf-score-label">${DIAGS[k].label}</div><div class="pdf-score-num" style="color:${scoreColor(v)}">${v}</div><div class="pdf-bar"><span style="width:${v}%;background:${scoreColor(v)}"></span></div></div>`).join('');
+  return `<div class="pdf-cover"><div><div class="pdf-eyebrow">Eleva Business • Diagnóstico Estratégico</div><div class="pdf-title">Relatório Executivo de Crescimento</div></div><div class="pdf-meta"><div><div class="pdf-k">Empresa</div><div class="pdf-v">${d.empresa}</div></div><div><div class="pdf-k">Segmento</div><div class="pdf-v">${d.segmento}</div></div><div><div class="pdf-k">Consultor</div><div class="pdf-v">${d.consultor}</div></div><div><div class="pdf-k">Score</div><div class="pdf-v">${d.score}/100 • ${d.nivel}</div></div></div></div>
+  <div class="pdf-section keep-together"><h2>Resumo Executivo</h2><p>Diagnóstico consolidado da empresa ${d.empresa}, com avaliação de posicionamento, marketing, comercial e operação. O score geral indica o nível atual de maturidade estratégica e os principais caminhos de aceleração.</p><div class="pdf-score-grid">${scoreCards}</div></div>
+  <div class="pdf-section keep-together"><h2>Análise SWOT</h2><div class="pdf-swot"><div class="pdf-box"><h3>Forças</h3><p>${d.swot.forcas}</p></div><div class="pdf-box"><h3>Fraquezas</h3><p>${d.swot.fraquezas}</p></div><div class="pdf-box"><h3>Oportunidades</h3><p>${d.swot.oportunidades}</p></div><div class="pdf-box"><h3>Ameaças</h3><p>${d.swot.ameacas}</p></div></div></div>
+  <div class="pdf-section"><h2>Diagnóstico da IA</h2><div class="pdf-ai">${d.ai.insights.replace(/[<>&]/g, m=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[m]))}</div></div>
+  <div class="pdf-section pdf-actions"><h2>Plano de Ação</h2><div class="pdf-ai">${d.ai.plan.replace(/[<>&]/g, m=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[m]))}</div></div>`;
+}
+function renderPDFPreview(){
+  const html=reportHTML();
+  const prev=document.getElementById('pdf-preview'); if(prev) prev.innerHTML=html;
+  const print=document.getElementById('print-report'); if(print) print.innerHTML=html;
+}
+function exportPDF(){
+  renderPDFPreview();
+  const print=document.getElementById('print-report');
+  if(print) print.innerHTML=reportHTML();
+  // Exportação final via mecanismo nativo do navegador. Isso evita o corte feio do html2canvas/html2pdf e respeita as quebras de página em A4.
+  setTimeout(()=>window.print(), 150);
+}
+
+// ══ AI ═════════════════════════════════════════════════════════════════════════
+async function runAI(type){
+  const s = allScores();
+  const g = geralScore();
+  const nome = document.getElementById('f-nome')?.value||'Não informado';
+  const segmento = document.getElementById('f-segmento')?.value||'Não informado';
+  const cidade = document.getElementById('f-cidade')?.value||'Não informado';
+  const fat = document.getElementById('f-faturamento')?.value||'Não informado';
+  const func = document.getElementById('f-funcionarios')?.value||'Não informado';
+  const tempo = document.getElementById('f-tempo')?.value||'Não informado';
+  const servicos = document.getElementById('f-servicos')?.value||'Não informado';
+  const forcas = document.getElementById('sw-forcas')?.value||'Não preenchido';
+  const fraquezas = document.getElementById('sw-fraquezas')?.value||'Não preenchido';
+  const opors = document.getElementById('sw-oportunidades')?.value||'Não preenchido';
+  const ameacas = document.getElementById('sw-ameacas')?.value||'Não preenchido';
+
+  const prompt = type==='insights'
+    ? `Você é um consultor estratégico sênior da Eleva Business, consultoria premium de aceleração empresarial.
+
+Analise os dados desta empresa e gere um diagnóstico estratégico executivo.
+
+DADOS DA EMPRESA:
+- Nome: ${nome}
+- Segmento: ${segmento}
+- Cidade: ${cidade}
+- Faturamento: ${fat}
+- Funcionários: ${func}
+- Tempo de mercado: ${tempo}
+- Serviços: ${servicos}
+
+SCORES DIAGNÓSTICOS:
+- Posicionamento: ${s.posicionamento}/100
+- Marketing: ${s.marketing}/100
+- Comercial: ${s.comercial}/100
+- Operacional: ${s.operacional}/100
+- Score Geral: ${g}/100 — ${scoreLevel(g)}
+
+ANÁLISE SWOT:
+- Forças: ${forcas}
+- Fraquezas: ${fraquezas}
+- Oportunidades: ${opors}
+- Ameaças: ${ameacas}
+
+Gere uma análise com:
+
+1. DIAGNÓSTICO EXECUTIVO (3-4 frases sobre o estado atual da empresa)
+2. PRINCIPAIS GARGALOS (top 3, com explicação concisa)
+3. OPORTUNIDADES IMEDIATAS (2-3 oportunidades de impacto rápido)
+4. POSICIONAMENTO ESTRATÉGICO (como a empresa deve se reposicionar)
+
+Tom: inteligente, executivo, direto. Linguagem de consultoria premium. Em português do Brasil.`
+    : `Você é consultor estratégico sênior da Eleva Business.
+
+Com base nos dados:
+- Empresa: ${nome} | Segmento: ${segmento}
+- Score Geral: ${g}/100 (${scoreLevel(g)})
+- Posicionamento: ${s.posicionamento}/100 | Marketing: ${s.marketing}/100 | Comercial: ${s.comercial}/100 | Operacional: ${s.operacional}/100
+
+Gere um PLANO DE AÇÃO EXECUTIVO com exatamente 6 ações prioritárias.
+
+Formato para cada ação:
+[ÁREA] Título da Ação — Descrição de 1-2 linhas do que fazer e por quê.
+
+Ordene por impacto. Tom direto e executivo. Em português do Brasil.`;
+
+  // Show loading
+  if(type==='insights'){
+    const panel = document.getElementById('ai-insights-panel');
+    const text = document.getElementById('ai-insights-text');
+    const btn = document.getElementById('btn-ai-insights');
+    // also update score tab panel
+    const dp = document.getElementById('ai-diag-panel');
+    const dt = document.getElementById('ai-diag-text');
+    panel.style.display='block';
+    text.innerHTML='<div style="display:flex;align-items:center;gap:10px;font-size:12px;color:#6b6b6b;font-family:\'JetBrains Mono\',monospace"><div class="spinner"></div>Processando dados e gerando análise...</div>';
+    btn.disabled=true; btn.innerHTML='<div class="spinner"></div> Gerando...';
+    try{
+      const out = await callAI(prompt);
+      text.textContent = out;
+      if(dp){ dp.style.display='block'; dt.textContent=out; }
+    }catch(e){ text.textContent='Erro ao conectar com a IA: '+e.message; }
+    btn.disabled=false; btn.innerHTML='✦ Gerar Análise com IA';
+  } else {
+    const out = document.getElementById('ai-plan-output');
+    const btn = document.getElementById('btn-ai-plan');
+    out.innerHTML='<div style="display:flex;align-items:center;gap:10px;font-size:12px;color:#6b6b6b;font-family:\'JetBrains Mono\',monospace"><div class="spinner"></div>Gerando plano estratégico...</div>';
+    btn.disabled=true; btn.innerHTML='<div class="spinner"></div> Gerando...';
+    try{
+      const text = await callAI(prompt);
+      const lines = text.split('\n').filter(l=>l.trim());
+      out.innerHTML = lines.map((line,i)=>`
+        <div class="action-item">
+          <span class="action-num">#${String(i+1).padStart(2,'0')}</span>
+          <span class="action-text">${line.replace(/^\[.*?\]\s*/,'').replace(/</g,'&lt;')}</span>
+        </div>`).join('');
+    }catch(e){ out.innerHTML='<div style="color:#e74c3c;font-size:13px">Erro ao conectar com a IA: '+e.message+'</div>'; }
+    btn.disabled=false; btn.innerHTML='✦ Gerar Plano de Ação com IA';
+  }
+}
+
+// ══ INIT ═══════════════════════════════════════════════════════════════════════
+function init(){
+  buildNav();
+  // Build rating panels for all diags
+  Object.keys(DIAGS).forEach(k=>buildRatings(k));
+  // Build ref tables
+  document.querySelectorAll('.ref-table-inner').forEach(el=>buildRefTable(el));
+  buildRefTable(document.getElementById('ref-table')||document.createElement('div'));
+  // Init circles
+  Object.keys(DIAGS).forEach(k=>drawCircle('circle-'+k,0));
+  drawCircle('circle-geral',0,160);
+  // Default date
+  const d = document.getElementById('f-data');
+  if(d) d.value = new Date().toLocaleDateString('pt-BR');
+  // Add first concorrente
+  addConcorrente();
+  syncCover();
+  loadConfig();
+  renderPDFPreview();
+}
+
+// roundRect polyfill for older browsers
+if(!CanvasRenderingContext2D.prototype.roundRect){
+  CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){
+    this.beginPath();this.moveTo(x+r,y);this.lineTo(x+w-r,y);this.quadraticCurveTo(x+w,y,x+w,y+r);this.lineTo(x+w,y+h-r);this.quadraticCurveTo(x+w,y+h,x+w-r,y+h);this.lineTo(x+r,y+h);this.quadraticCurveTo(x,y+h,x,y+h-r);this.lineTo(x,y+r);this.quadraticCurveTo(x,y,x+r,y);this.closePath();return this;
+  };
+}
+
+window.addEventListener('DOMContentLoaded', init);
+window.goTab = goTab;
+window.runAI = runAI;
+window.addConcorrente = addConcorrente;
+window.removeConcorrente = removeConcorrente;
+window.syncCover = syncCover;
+window.saveConfig = saveConfig;
+window.testAIConnection = testAIConnection;
+window.renderPDFPreview = renderPDFPreview;
+window.exportPDF = exportPDF;
+</script>
+</body>
+</html>
